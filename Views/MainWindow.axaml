@@ -23,9 +23,9 @@
 
     <Grid RowDefinitions="Auto,*,Auto">
 
-        <!-- 顶部：分数和状态 -->
+        <!-- 顶部：分数、速度和状态 -->
         <Border Grid.Row="0" Padding="20,12" Background="#16213E">
-            <Grid ColumnDefinitions="*,*">
+            <Grid ColumnDefinitions="*,Auto,*">
                 <TextBlock Grid.Column="0"
                            Text="{Binding ScoreText}"
                            Foreground="#E94560"
@@ -33,6 +33,12 @@
                            FontWeight="Bold"
                            VerticalAlignment="Center" />
                 <TextBlock Grid.Column="1"
+                           Text="{Binding SpeedText}"
+                           Foreground="#53C2A8"
+                           FontSize="14"
+                           VerticalAlignment="Center"
+                           Margin="0,0,20,0" />
+                <TextBlock Grid.Column="2"
                            Text="{Binding StatusText}"
                            Foreground="#A8A8A8"
                            FontSize="14"

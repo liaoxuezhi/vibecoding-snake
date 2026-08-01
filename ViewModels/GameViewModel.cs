@@ -13,6 +13,15 @@ public partial class GameViewModel : ViewModelBase
     private readonly GameEngine _engine = new();
     private readonly DispatcherTimer _gameTimer;
 
+    // 速度等级（1-5），默认 2（慢）
+    private int _speedLevel = 2;
+    private const int MinSpeed = 1;
+    private const int MaxSpeed = 5;
+
+    // 各等级对应定时器间隔（毫秒）：等级越高速度越快
+    private static readonly int[] SpeedIntervals = { 250, 200, 150, 110, 80 };
+    private static readonly string[] SpeedLabels  = { "很慢", "慢", "正常", "快", "很快" };
+
     // 绑定到界面的属性
     [ObservableProperty]
     public partial string ScoreText { get; set; } = "得分: 0";
@@ -21,7 +30,7 @@ public partial class GameViewModel : ViewModelBase
     public partial string StatusText { get; set; } = "按 Space 开始游戏";
 
     [ObservableProperty]
-    public partial string HintText { get; set; } = "方向键 / WASD 控制方向 | Space 开始/暂停";
+    public partial string HintText { get; set; } = "方向键 / WASD 控制方向 | Space 开始/暂停 | +/- 调速";
 
     [ObservableProperty]
     public partial bool IsOverlayVisible { get; set; } = true;
@@ -32,6 +41,9 @@ public partial class GameViewModel : ViewModelBase
     [ObservableProperty]
     public partial string OverlaySubTitle { get; set; } = "按 Space 开始游戏";
 
+    [ObservableProperty]
+    public partial string SpeedText { get; set; } = "速度: 慢";
+
     // Canvas 引用，由 View 层注入
     public Canvas? GameCanvas { get; set; }
 
@@ -41,11 +53,45 @@ public partial class GameViewModel : ViewModelBase
 
         _gameTimer = new DispatcherTimer
         {
-            Interval = TimeSpan.FromMilliseconds(150) // 约 6.7 FPS
+            Interval = TimeSpan.FromMilliseconds(SpeedIntervals[_speedLevel - 1])
         };
         _gameTimer.Tick += OnGameTick;
 
+        UpdateSpeedText();
         UpdateOverlay();
+    }
+
+    /// <summary>调高速度等级</summary>
+    public void SpeedUp()
+    {
+        if (_speedLevel < MaxSpeed)
+        {
+            _speedLevel++;
+            ApplySpeed();
+        }
+    }
+
+    /// <summary>调低速度等级</summary>
+    public void SpeedDown()
+    {
+        if (_speedLevel > MinSpeed)
+        {
+            _speedLevel--;
+            ApplySpeed();
+        }
+    }
+
+    /// <summary>应用当前速度到定时器</summary>
+    private void ApplySpeed()
+    {
+        _gameTimer.Interval = TimeSpan.FromMilliseconds(SpeedIntervals[_speedLevel - 1]);
+        UpdateSpeedText();
+    }
+
+    /// <summary>更新速度显示文本</summary>
+    private void UpdateSpeedText()
+    {
+        SpeedText = $"速度: {SpeedLabels[_speedLevel - 1]}";
     }
 
     /// <summary>游戏定时器回调（每帧）</summary>

@@ -31,6 +31,20 @@ public partial class MainWindow : Window
     {
         if (DataContext is not GameViewModel vm) return;
 
+        // 调速键：+ / - 随时可用
+        if (e.Key == Key.Add || e.Key == Key.OemPlus)
+        {
+            vm.SpeedUp();
+            e.Handled = true;
+            return;
+        }
+        if (e.Key == Key.Subtract || e.Key == Key.OemMinus)
+        {
+            vm.SpeedDown();
+            e.Handled = true;
+            return;
+        }
+
         string key = e.Key switch
         {
             Key.Up => "Up",
