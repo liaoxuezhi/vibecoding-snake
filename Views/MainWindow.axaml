@@ -1,0 +1,93 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SnakeGame.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="560" d:DesignHeight="620"
+        x:Class="SnakeGame.Views.MainWindow"
+        x:DataType="vm:GameViewModel"
+        Title="贪吃蛇"
+        Width="560" Height="640"
+        MinWidth="560" MinHeight="640"
+        CanResize="false"
+        Focusable="True"
+        KeyDown="Window_KeyDown">
+
+    <Design.DataContext>
+        <vm:GameViewModel />
+    </Design.DataContext>
+
+    <Window.Background>
+        <SolidColorBrush Color="#1A1A2E" />
+    </Window.Background>
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- 顶部：分数和状态 -->
+        <Border Grid.Row="0" Padding="20,12" Background="#16213E">
+            <Grid ColumnDefinitions="*,*">
+                <TextBlock Grid.Column="0"
+                           Text="{Binding ScoreText}"
+                           Foreground="#E94560"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center" />
+                <TextBlock Grid.Column="1"
+                           Text="{Binding StatusText}"
+                           Foreground="#A8A8A8"
+                           FontSize="14"
+                           HorizontalAlignment="Right"
+                           VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+
+        <!-- 中间：游戏画布 -->
+        <Border Grid.Row="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                BorderBrush="#0F3460"
+                BorderThickness="2"
+                CornerRadius="4"
+                Margin="20,10">
+            <Canvas x:Name="GameCanvas"
+                    Width="500" Height="500"
+                    ClipToBounds="True" />
+        </Border>
+
+        <!-- 游戏结束/暂停遮罩层 -->
+        <Border Grid.Row="1"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Width="500" Height="500"
+                IsVisible="{Binding IsOverlayVisible}"
+                IsHitTestVisible="False">
+            <Border.Background>
+                <SolidColorBrush Color="#000000" Opacity="0.6" />
+            </Border.Background>
+            <StackPanel HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        Spacing="12">
+                <TextBlock Text="{Binding OverlayTitle}"
+                           Foreground="#E94560"
+                           FontSize="36"
+                           FontWeight="Bold"
+                           HorizontalAlignment="Center" />
+                <TextBlock Text="{Binding OverlaySubTitle}"
+                           Foreground="#CCCCCC"
+                           FontSize="16"
+                           HorizontalAlignment="Center"
+                           TextAlignment="Center" />
+            </StackPanel>
+        </Border>
+
+        <!-- 底部：操作提示 -->
+        <Border Grid.Row="2" Padding="20,10" Background="#16213E">
+            <TextBlock Text="{Binding HintText}"
+                       Foreground="#555555"
+                       FontSize="12"
+                       HorizontalAlignment="Center" />
+        </Border>
+
+    </Grid>
+
+</Window>
