@@ -1,6 +1,7 @@
 bin/
 obj/
 .vs/
+.qoder/
 *.user
 *.suo
 *.DotSettings.user
